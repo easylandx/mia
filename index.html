@@ -156,9 +156,6 @@ footer{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;font-size:12p
           <circle cx="120" cy="186" r="10" fill="#f2b36d" stroke="#b97a2e" stroke-width="1.5"/><path d="M114 190l6-7 6 7M120 183v10" stroke="#5a3a0c" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
         </g>
       </g></g></svg><span>Mia<i>.</i></span></a>
-  <a class="chip" href="https://easylandx.github.io/mac/" target="_blank" rel="noopener noreferrer">EasyWorlds</a>
-  <a class="chip c2" href="https://easylandx.github.io/artx/" target="_blank" rel="noopener noreferrer">EasyArt</a>
-  <a class="chip c3" href="https://easylandx.github.io/fun/" target="_blank" rel="noopener noreferrer">EasyFun</a>
   <span class="sp"></span>
   <button type="button" id="installBtn" class="install" data-i="install" hidden></button>
   <div class="lang" role="group" aria-label="Language / Idioma">
@@ -359,7 +356,17 @@ function cards(el,list,numbered){
   put();if(k<list.length){more.onclick=()=>put();el.appendChild(more)}
 }
 const waText=(t,m)=>`${ui==="en"?"Meow! 🐱 Mia, a lynx point cat who explains what makes landing pages convert, shares this with you:":"¡Miau! 🐱 Mia, una gata lynx point que explica qué hace que una landing page convierta, te comparte esto:"}\n\n${t}${m?"\n"+m.url:""}\n\nhttps://easylandx.github.io/mia/`;
-const sendWA=t=>window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank","noopener");
+const sendWA=t=>{
+  const q=encodeURIComponent(t),touch=/android|iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  if(touch){
+    /* móvil: enlace directo a la app, sin pantallas intermedias */
+    const t0=Date.now();location.href="whatsapp://send?text="+q;
+    setTimeout(()=>{if(!document.hidden&&Date.now()-t0<2500)location.href="https://api.whatsapp.com/send?text="+q},1200);
+  }else{
+    /* ordenador: abre WhatsApp Web directamente con el texto */
+    window.open("https://web.whatsapp.com/send?text="+q,"_blank","noopener");
+  }
+};
 $("log").onclick=e=>{
   const b=e.target.closest("button[data-a],button[data-ask],button[data-aud]");if(!b)return;
   if(b.dataset.ask){ask(b.dataset.ask);return}
