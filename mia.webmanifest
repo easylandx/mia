@@ -1,7 +1,7 @@
 {
   "name": "Mia · EasyLandX",
   "short_name": "Mia",
-  "description": "Mia, a lynx point cat who explains what makes landing pages and apps convert. · Mia, una gata que te explica qué hace que una landing convierta.",
+  "description": "Mia, a lynx point cat who explains what makes Web & App convert. · Mia, una gata que te explica qué hace que tu Web & App convierta.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
